@@ -1,0 +1,7 @@
+{
+  "status": "no-ar",
+  "nome": "Galadur",
+  "descricao": "Jogo incremental de estratégia medieval no navegador, com engine em TypeScript puro separada da UI.",
+  "tags": ["jogo"],
+  "slug": "galadur"
+}
