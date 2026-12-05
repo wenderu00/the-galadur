@@ -127,21 +127,21 @@ Next.js App Router com export estático. O jogo é uma página só (`src/app/pag
 
 - A troca entre cidade e exército é feita pelo `activePageAtom`, não por rotas.
 - Alias `@/` mapeado para `src/` no `tsconfig`.
-- O `basePath` `/the-galadur` vale só no build de produção (GitHub Pages); dev e Playwright rodam na raiz.
-- Deploy: o workflow `.github/workflows/pages.yml` publica `out/` no GitHub Pages a cada push no `main` (ou manualmente pela aba Actions). Não há deploy manual.
+- Sem `basePath`: dev, Playwright e produção rodam na raiz (produção em https://galadur.marciowendell.com.br).
+- Deploy: o workflow `.github/workflows/docker.yml` constrói a imagem e atualiza a VPS a cada push no `main` (ou manualmente pela aba Actions). Não há deploy manual.
 
 ---
 
 ## 7. Estilização
 
-A identidade é a do design system [mwds](https://wenderu00.github.io/mwds/), à risca. Não há tema próprio do jogo.
+A identidade é a do design system [mwds](https://mwds.marciowendell.com.br/), à risca. Não há tema próprio do jogo.
 
 - **Componentes do mwds primeiro**: `npx shadcn@latest add @marcio/<componente>`. Só escreva markup próprio quando o DS não tiver o componente.
 - **Só tokens**: `bg-ground`, `text-ink`, `border-line`, `text-danger-text`, `category-N`... O modo estrito zera a paleta padrão do Tailwind, então `bg-red-500` ou `rounded-md` não geram CSS e o lint reprova.
 - **Ícones**: só do `lucide-react` (o pacote de ícones autorais do mwds não é usado), em `size-4`, `size-5` ou `size-6`, com `aria-hidden` quando são decorativos. Ícone em destaque vai num `IconTile`.
 - **Cor de categoria nunca é a única pista**: sempre acompanhe com texto.
 - **Movimento**: sempre com `motion-safe:`. `animate-mw-flash` só em evento discreto (compra, saque), nunca no tick de produção; ação negada usa `animate-mw-glitch`.
-- **Escrita**: siga o guia [Escrita](https://wenderu00.github.io/mwds/escrita/): pt-BR, sem travessão, sem exclamação, números com `Intl` pt-BR (`src/lib/format.ts`), nomes de recurso traduzidos (`resourceNames.ts`).
+- **Escrita**: siga o guia [Escrita](https://mwds.marciowendell.com.br/escrita/): pt-BR, sem travessão, sem exclamação, números com `Intl` pt-BR (`src/lib/format.ts`), nomes de recurso traduzidos (`resourceNames.ts`).
 - Não crie CSS customizado. Evite `style={{}}` inline.
 
 ---

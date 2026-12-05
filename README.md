@@ -10,7 +10,7 @@ recursos, constrói e evolui edifícios que produzem madeira, pedra, comida e ou
 um exército e expande o império, inclusive enquanto está fora (até 8 horas de
 progresso offline).
 
-**[▶ Jogar](https://wenderu00.github.io/the-galadur/)**
+**[▶ Jogar](https://galadur.marciowendell.com.br/)**
 
 ![Visão da cidade: recursos, velocidade do jogo, construções e status do império](docs/screenshot.png)
 
@@ -49,7 +49,7 @@ flowchart LR
 | E2E       | Playwright com Page Objects | 16 specs: HUD de recursos, grade de construções, fluxo de upgrade, exército, velocidade, tema, destaque de recursos e layout mobile |
 
 O CI roda lint (com o modo estrito do mwds), typecheck, `format:check`, os testes unitários e o build a
-cada push. Cada push no `main` também publica o jogo no GitHub Pages.
+cada push. Cada push no `main` também publica o jogo na VPS, em https://galadur.marciowendell.com.br.
 
 ## Rodando localmente
 
@@ -68,10 +68,10 @@ chegar a esta, em TypeScript, com a engine separada da interface e testada.
 
 ## Stack
 
-Next.js 16 · React 19 · TypeScript · Jotai · Tailwind CSS 4 · [mwds](https://github.com/wenderu00/mwds) · Vitest · Playwright · GitHub Pages
+Next.js 16 · React 19 · TypeScript · Jotai · Tailwind CSS 4 · [mwds](https://github.com/wenderu00/mwds) · Vitest · Playwright · nginx na VPS
 
 A documentação completa de tipos, engine e componentes está em [`PROJETO.md`](PROJETO.md).
-A identidade visual é a do design system [mwds](https://wenderu00.github.io/mwds/), aplicada à risca.
+A identidade visual é a do design system [mwds](https://mwds.marciowendell.com.br/), aplicada à risca.
 
 ## Licença
 

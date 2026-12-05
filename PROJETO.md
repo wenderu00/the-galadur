@@ -33,7 +33,7 @@ O jogo roda inteiramente no navegador, sem backend. Todo estado é persistido no
 
 ```
 galadur/
-├── next.config.ts                     ← Export estático; basePath /the-galadur só em produção
+├── next.config.ts                     ← Export estático, servido na raiz
 ├── components.json                    ← Registry @marcio do shadcn
 ├── eslint.config.mjs                  ← Next + regras do projeto + modo estrito do mwds
 ├── eslint.mw.mjs, eslint-rules/       ← Regras mw/* instaladas pelo marcio-strict
