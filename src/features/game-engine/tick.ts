@@ -1,9 +1,15 @@
 import type { GameState } from './types';
 import { addAmounts, clampToMax } from './math';
 import { calculateProduction, calculateStorageCaps } from './production';
+import { getModifiers } from './modifiers';
+import { processCompletedResearch } from './research';
 
 export function applyProductionTick(state: GameState, now: number): GameState {
-  const production = calculateProduction(state.buildings, state.castleGoldRate);
+  const production = calculateProduction(
+    state.buildings,
+    state.castleGoldRate,
+    getModifiers(state)
+  );
   const newCurrent = clampToMax(
     addAmounts(state.resources.current, production),
     state.resources.max
@@ -43,7 +49,7 @@ export function processCompletedBuildings(state: GameState, now: number): GameSt
     (entry) => !completedIds.has(entry.buildingId) || entry.completesAt > now
   );
 
-  const newMaxStorage = calculateStorageCaps(buildings);
+  const newMaxStorage = calculateStorageCaps(buildings, getModifiers(state));
 
   return {
     ...state,
@@ -57,6 +63,7 @@ export function processCompletedBuildings(state: GameState, now: number): GameSt
 }
 
 export function tick(state: GameState, now: number): GameState {
-  const afterCompletions = processCompletedBuildings(state, now);
-  return applyProductionTick(afterCompletions, now);
+  const afterBuildings = processCompletedBuildings(state, now);
+  const { state: afterResearch } = processCompletedResearch(afterBuildings, now);
+  return applyProductionTick(afterResearch, now);
 }

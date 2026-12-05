@@ -2,7 +2,8 @@ import { useAtomValue } from 'jotai';
 import { ENEMIES, ALL_ENEMY_IDS } from '@/config/enemies';
 import type { EnemyDefinition } from '@/features/game-engine/combat-types';
 import { PanelSection } from '@/features/game/components/PanelSection';
-import { defeatedEnemiesAtom } from '@/store/gameAtoms';
+import { scaleEnemy } from '@/features/game-engine/prestige';
+import { defeatedEnemiesAtom, eraAtom } from '@/store/gameAtoms';
 import { EnemyCard } from './EnemyCard';
 
 interface EnemyListProps {
@@ -11,6 +12,7 @@ interface EnemyListProps {
 
 export function EnemyList({ onAttack }: EnemyListProps) {
   const defeated = useAtomValue(defeatedEnemiesAtom);
+  const era = useAtomValue(eraAtom);
 
   return (
     <PanelSection title="Impérios inimigos">
@@ -18,10 +20,11 @@ export function EnemyList({ onAttack }: EnemyListProps) {
         {ALL_ENEMY_IDS.map((id) => (
           <EnemyCard
             key={id}
-            enemy={ENEMIES[id]}
+            enemy={scaleEnemy(ENEMIES[id], era)}
             isUnlocked={defeated.length >= ENEMIES[id].requiredDefeats}
             isDefeated={defeated.includes(id)}
-            onAttack={onAttack}
+            // A batalha recebe a definição base: resolveBattle aplica a escala da era.
+            onAttack={() => onAttack(ENEMIES[id])}
           />
         ))}
       </ul>

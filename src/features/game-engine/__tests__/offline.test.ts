@@ -38,4 +38,23 @@ describe('calculateOfflineProgress', () => {
     expect(result.buildings['sawmill'].level).toBe(1);
     expect(result.buildQueue).toHaveLength(0);
   });
+
+  test('research finished while away changes production from that moment on', () => {
+    const base = createInitialGameState(NOW);
+    const state = {
+      ...base,
+      resources: { ...base.resources, current: { wood: 0, stone: 0, food: 0, gold: 0 } },
+      research: {
+        completed: [],
+        queue: [
+          { researchId: 'water-sawmill' as const, startedAt: NOW, completesAt: NOW + 10_000 },
+        ],
+      },
+    };
+    const result = calculateOfflineProgress(state, NOW + 30_000);
+    expect(result.research.completed).toEqual(['water-sawmill']);
+    expect(result.research.queue).toHaveLength(0);
+    // 10 s a 0,5 de madeira e 20 s a 0,5 × 1,25.
+    expect(result.resources.current.wood).toBeCloseTo(0.5 * 10 + 0.5 * 1.25 * 20, 5);
+  });
 });

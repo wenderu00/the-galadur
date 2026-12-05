@@ -29,6 +29,8 @@ export function createInitialGameState(now: number = Date.now()): GameState {
     lastSavedAt: now,
     version: GAME_STATE_VERSION,
     castleGoldRate: 0,
+    research: { completed: [], queue: [] },
+    era: 0,
   };
 }
 export { GAME_STATE_VERSION, safeParseGameState } from './state-migration';
@@ -50,6 +52,17 @@ export {
 export { tick, applyProductionTick, processCompletedBuildings } from './tick';
 export { startConstruction, rescaleQueueForSpeedChange } from './construction';
 export { MAX_OFFLINE_SECONDS, calculateOfflineProgress } from './offline';
+export { getModifiers, neutralModifiers } from './modifiers';
+export {
+  startResearch,
+  processCompletedResearch,
+  rescaleResearchQueue,
+  getResearchBlocker,
+  getResearchStatus,
+  type ResearchError,
+  type ResearchResult,
+  type ResearchStatus,
+} from './research';
 export {
   executeTrade,
   getTradePreview,

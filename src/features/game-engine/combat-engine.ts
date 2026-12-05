@@ -3,6 +3,8 @@ import { addAmounts, clampToMax } from './math';
 import type { GameState } from './types';
 import type { MilitaryUnits } from './military-types';
 import type { EnemyDefinition, BattleResult } from './combat-types';
+import { getModifiers } from './modifiers';
+import { scaleEnemy } from './prestige';
 
 function calculateArmyPower(mobilized: Partial<MilitaryUnits>): number {
   return ALL_UNIT_IDS.reduce((total, id) => {
@@ -14,10 +16,13 @@ function calculateArmyPower(mobilized: Partial<MilitaryUnits>): number {
 export function resolveBattle(
   state: GameState,
   mobilized: Partial<MilitaryUnits>,
-  enemy: EnemyDefinition,
+  baseEnemy: EnemyDefinition,
   rng: () => number = Math.random
 ): { state: GameState; result: BattleResult } {
-  const playerPower = calculateArmyPower(mobilized) * (0.8 + rng() * 0.4);
+  // A definição vem da config; força e saque crescem com a era aqui, num lugar só.
+  const enemy = scaleEnemy(baseEnemy, state.era);
+  const playerPower =
+    calculateArmyPower(mobilized) * getModifiers(state).armyPower * (0.8 + rng() * 0.4);
   const won = playerPower > enemy.power;
 
   if (won) {

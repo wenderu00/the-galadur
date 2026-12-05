@@ -5,6 +5,7 @@ import {
   militaryUnitsAtom,
   activeTrainingAtom,
   isTrainingAtom,
+  modifiersAtom,
 } from '@/store/gameAtoms';
 import { UNIT_DEFINITIONS } from '@/config/units';
 import { getUnlockedUnitIds, TRAINING_MULTIPLIERS } from '@/features/game-engine/military-engine';
@@ -24,10 +25,11 @@ export function useBarracksPanel() {
   const militaryUnits = useAtomValue(militaryUnitsAtom);
   const activeTraining = useAtomValue(activeTrainingAtom);
   const isTraining = useAtomValue(isTrainingAtom);
+  const modifiers = useAtomValue(modifiersAtom);
 
   const barracksLevel = buildings['barracks'].level;
   const unlockedIds = getUnlockedUnitIds(barracksLevel);
-  const mult = TRAINING_MULTIPLIERS[barracksLevel];
+  const mult = TRAINING_MULTIPLIERS[barracksLevel] * modifiers.trainingTime;
 
   const units: UnitCardData[] = unlockedIds.map((id) => ({
     def: UNIT_DEFINITIONS[id],

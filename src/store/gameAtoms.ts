@@ -1,5 +1,5 @@
 import { atom } from 'jotai';
-import { calculateProduction } from '@/features/game-engine/engine';
+import { calculateProduction, getModifiers } from '@/features/game-engine/engine';
 import type {
   BuildingId,
   BuildingState,
@@ -9,6 +9,8 @@ import type {
   MilitaryUnits,
   TrainingQueueEntry,
   EnemyId,
+  Modifiers,
+  ResearchState,
 } from '@/features/game-engine/types';
 import { gameStateAtom } from './gameStateAtom';
 
@@ -32,8 +34,16 @@ export const lastSavedAtAtom = atom<number>((get) => get(gameStateAtom).lastSave
 
 export const castleGoldRateAtom = atom<number>((get) => get(gameStateAtom).castleGoldRate);
 
+export const researchAtom = atom<ResearchState>((get) => get(gameStateAtom).research);
+
+export const eraAtom = atom<number>((get) => get(gameStateAtom).era);
+
+export const modifiersAtom = atom<Modifiers>((get) =>
+  getModifiers({ research: get(researchAtom), era: get(eraAtom) })
+);
+
 export const productionAtom = atom<ResourceAmount>((get) =>
-  calculateProduction(get(buildingsAtom), get(castleGoldRateAtom))
+  calculateProduction(get(buildingsAtom), get(castleGoldRateAtom), get(modifiersAtom))
 );
 
 export const militaryUnitsAtom = atom<MilitaryUnits>((get) => get(gameStateAtom).militaryUnits);

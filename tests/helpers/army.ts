@@ -7,12 +7,14 @@ export function makeState(overrides: Record<string, unknown> = {}) {
     IDS.map((id) => [id, { id, level: id === 'castle' ? 1 : id === 'barracks' ? 1 : 0 }])
   );
   return JSON.stringify({
-    version: 2,
+    version: 3,
     castleGoldRate: 0,
     lastSavedAt: Date.now(),
     militaryUnits: { warrior: 5, archer: 0, lancer: 0 },
     trainingQueue: [],
     defeatedEnemies: [],
+    research: { completed: [], queue: [] },
+    era: 0,
     resources: {
       current: { wood: 500, stone: 500, food: 200, gold: 50 },
       max: { wood: 1000, stone: 1000, food: 1000, gold: 1000 },

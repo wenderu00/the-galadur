@@ -13,6 +13,7 @@ import { Badge } from '@/components/ui/badge';
 import { activePageAtom } from '@/store/activePageAtom';
 import { ArmyPage } from '../army/ArmyPage';
 import { BuildingGrid } from '../building/BuildingGrid';
+import { ResearchPage } from '../research/ResearchPage';
 import { GameBrand } from '../navigation/components/GameBrand';
 import { useGameNavigation } from '../navigation/hooks/useGameNavigation';
 import { ResourceHUD } from '../resource/components/ResourceHUD';
@@ -45,7 +46,13 @@ export function GameLayout() {
           <ResourceHUD />
         </AppShellHeader>
         <AppShellMain key={activePage} className="motion-safe:animate-mw-fade-in">
-          {activePage === 'exercito' ? <ArmyPage /> : <BuildingGrid />}
+          {activePage === 'exercito' ? (
+            <ArmyPage />
+          ) : activePage === 'pesquisa' ? (
+            <ResearchPage />
+          ) : (
+            <BuildingGrid />
+          )}
         </AppShellMain>
         <AppShellAside aria-label="Resumo do império" data-testid="summary-panel">
           <GameSummaryPanel />

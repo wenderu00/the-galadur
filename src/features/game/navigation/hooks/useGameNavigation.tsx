@@ -27,7 +27,7 @@ export function useGameNavigation(): GameNavigationItem[] {
   return [
     pageItem('cidade', 'cidade', <Castle aria-hidden="true" />),
     pageItem('exercito', 'exército', <Swords aria-hidden="true" />),
-    { label: 'pesquisa', icon: <FlaskConical aria-hidden="true" />, active: false, soon: true },
+    pageItem('pesquisa', 'pesquisa', <FlaskConical aria-hidden="true" />),
     { label: 'configurações', icon: <Settings aria-hidden="true" />, active: false, soon: true },
   ];
 }

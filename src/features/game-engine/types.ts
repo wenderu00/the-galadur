@@ -48,6 +48,65 @@ export interface GameState {
   lastSavedAt: number;
   version: number;
   castleGoldRate: number;
+  research: ResearchState;
+  /** Eras concluídas (Nova Era). 0 é a primeira era. */
+  era: number;
+}
+
+export type ResearchId =
+  | 'crop-rotation'
+  | 'water-sawmill'
+  | 'iron-tools'
+  | 'coinage'
+  | 'scaffolding'
+  | 'granaries'
+  | 'engineering'
+  | 'formation'
+  | 'tempered-steel'
+  | 'strategy';
+
+export type ResearchBranch = 'economia' | 'construcao' | 'militar';
+
+export interface ResearchQueueEntry {
+  researchId: ResearchId;
+  startedAt: number;
+  completesAt: number;
+}
+
+export interface ResearchState {
+  completed: ResearchId[];
+  queue: ResearchQueueEntry[];
+}
+
+/** Bônus em fração: production.food 0.25 é +25% de comida; construction 0.15 é −15% de tempo. */
+export interface ResearchEffects {
+  production?: Partial<ResourceAmount>;
+  storage?: number;
+  construction?: number;
+  training?: number;
+  armyPower?: number;
+}
+
+export interface ResearchDefinition {
+  id: ResearchId;
+  name: string;
+  description: string;
+  branch: ResearchBranch;
+  /** Nível mínimo da Prefeitura. */
+  tier: 1 | 2 | 3;
+  cost: ResourceAmount;
+  researchSeconds: number;
+  requires: ResearchId[];
+  effects: ResearchEffects;
+}
+
+/** Multiplicadores somados das pesquisas concluídas e da era. */
+export interface Modifiers {
+  production: ResourceAmount;
+  storage: number;
+  constructionTime: number;
+  trainingTime: number;
+  armyPower: number;
 }
 
 export type { UnitId, MilitaryUnits, TrainingQueueEntry, EnemyId };

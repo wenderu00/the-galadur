@@ -2,6 +2,7 @@ import type { GameState, BuildingLevel } from './types';
 import type { UnitId, TrainingQueueEntry } from './military-types';
 import { UNIT_DEFINITIONS } from '@/config/units';
 import { canAfford, deductCost } from './math';
+import { getModifiers } from './modifiers';
 
 type TrainingError = 'barracks_not_built' | 'unit_locked' | 'cannot_afford' | 'queue_full';
 
@@ -36,7 +37,7 @@ export function startTraining(
   const unit = UNIT_DEFINITIONS[unitId];
   if (!canAfford(state.resources.current, unit.baseCost))
     return { success: false, error: 'cannot_afford' };
-  const mult = TRAINING_MULTIPLIERS[barracksLevel];
+  const mult = TRAINING_MULTIPLIERS[barracksLevel] * getModifiers(state).trainingTime;
   const entry: TrainingQueueEntry = {
     unitId,
     startedAt: now,

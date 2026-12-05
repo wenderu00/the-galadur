@@ -14,6 +14,14 @@ describe('createInitialGameState', () => {
   });
 });
 
+/** Um save sem os campos que entraram na v3 (pesquisa e era). */
+function withoutV3Fields(): Record<string, unknown> {
+  const raw: Record<string, unknown> = { ...createInitialGameState() };
+  delete raw.research;
+  delete raw.era;
+  return raw;
+}
+
 describe('safeParseGameState', () => {
   test('returns null for non-object input', () => {
     expect(safeParseGameState('string')).toBeNull();
@@ -32,6 +40,31 @@ describe('safeParseGameState', () => {
     expect(migrated).not.toBeNull();
     expect(migrated?.version).toBe(GAME_STATE_VERSION);
     expect(migrated?.militaryUnits).toEqual({ warrior: 0, archer: 0, lancer: 0 });
+  });
+
+  test('migrates version 2 state to version 3 with empty research and the first era', () => {
+    const migrated = safeParseGameState({
+      ...withoutV3Fields(),
+      version: 2,
+      defeatedEnemies: ['bandits'],
+    });
+    expect(migrated?.version).toBe(3);
+    expect(migrated?.research).toEqual({ completed: [], queue: [] });
+    expect(migrated?.era).toBe(0);
+    expect(migrated?.defeatedEnemies).toEqual(['bandits']);
+  });
+
+  test('migrates version 1 all the way to the current version', () => {
+    const migrated = safeParseGameState({ ...withoutV3Fields(), version: 1 });
+    expect(migrated?.version).toBe(GAME_STATE_VERSION);
+    expect(migrated?.research).toEqual({ completed: [], queue: [] });
+  });
+
+  test('repairs a broken research field or era in a version 3 save', () => {
+    const state = createInitialGameState();
+    const repaired = safeParseGameState({ ...state, research: 'x', era: -2 });
+    expect(repaired?.research).toEqual({ completed: [], queue: [] });
+    expect(repaired?.era).toBe(0);
   });
 
   test('returns a valid current-version state as-is', () => {

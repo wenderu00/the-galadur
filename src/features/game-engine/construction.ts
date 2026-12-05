@@ -6,6 +6,7 @@ export type ConstructionResult =
   | { success: false; error: 'queue_full' | 'max_level' | 'cannot_afford' | 'already_max_level' };
 import { canAfford, deductCost } from './math';
 import { calculateConstructionTimeMultiplier } from './production';
+import { getModifiers } from './modifiers';
 
 export function rescaleQueueForSpeedChange(
   state: GameState,
@@ -47,7 +48,10 @@ export function startConstruction(
     return { success: false, error: 'cannot_afford' };
   }
 
-  const constructionMultiplier = calculateConstructionTimeMultiplier(state.buildings);
+  const constructionMultiplier = calculateConstructionTimeMultiplier(
+    state.buildings,
+    getModifiers(state)
+  );
 
   const entry: BuildQueueEntry = {
     buildingId,
