@@ -18,6 +18,7 @@ import { PanelSection } from '@/features/game/components/PanelSection';
 import { gameStateAtom } from '@/store/gameAtoms';
 import { parseSave, saveFileName, serializeSave } from '@/store/saveStorage';
 import { downloadText } from './download';
+import { PrivacyNotice } from './PrivacyNotice';
 
 export function SettingsPage() {
   const [state, setState] = useAtom(gameStateAtom);
@@ -89,6 +90,7 @@ export function SettingsPage() {
             </Button>
           </div>
         </PanelSection>
+        <PrivacyNotice />
       </div>
 
       <Dialog open={confirmReset} onOpenChange={setConfirmReset}>

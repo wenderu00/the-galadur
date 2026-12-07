@@ -7,6 +7,7 @@ export class SettingsPage {
   readonly importInput: Locator;
   readonly resetButton: Locator;
   readonly confirmReset: Locator;
+  readonly privacyNotice: Locator;
 
   constructor(private readonly page: Page) {
     this.navItem = page
@@ -17,6 +18,7 @@ export class SettingsPage {
     this.importInput = page.getByTestId('import-save-input');
     this.resetButton = page.getByTestId('reset-save');
     this.confirmReset = page.getByTestId('confirm-reset');
+    this.privacyNotice = page.getByTestId('privacy-notice');
   }
 
   async navigate(): Promise<void> {

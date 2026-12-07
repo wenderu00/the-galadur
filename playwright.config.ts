@@ -11,7 +11,21 @@ export default defineConfig({
     {
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
-      testIgnore: ['**/mobile-*.spec.ts'],
+      testIgnore: ['**/mobile-*.spec.ts', '**/*-producao.spec.ts'],
+    },
+    {
+      name: 'producao',
+      use: {
+        ...devices['Desktop Chrome'],
+        baseURL: 'http://galadur.marciowendell.com.br:3000',
+        launchOptions: {
+          args: [
+            '--host-resolver-rules=MAP galadur.marciowendell.com.br 127.0.0.1',
+            '--disable-features=HttpsUpgrades',
+          ],
+        },
+      },
+      testMatch: ['**/*-producao.spec.ts'],
     },
     {
       name: 'mobile-chrome',
