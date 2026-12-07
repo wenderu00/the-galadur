@@ -27,7 +27,7 @@ export function ResourceMeters({ size, className }: ResourceMetersProps) {
             label={RESOURCE_NAMES[kind]}
             value={Math.floor(resources.current[kind])}
             max={resources.max[kind]}
-            size={size}
+            size={compact ? 'sm' : 'md'}
             icon={<ResourceIcon kind={kind} />}
             highlightKey={events[kind]}
             rate={
