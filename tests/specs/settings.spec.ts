@@ -72,4 +72,13 @@ test.describe('Configurações — jogo salvo', () => {
       page.getByText('Não foi possível carregar o seu jogo', { exact: true })
     ).toHaveCount(0);
   });
+
+  test('a seção de privacidade conta que o jogo usa o Microsoft Clarity', async ({ page }) => {
+    await injectState(page, {});
+    const settings = new SettingsPage(page);
+    await settings.navigate();
+    await expect(settings.privacyNotice).toContainText('não usa cookies');
+    await expect(settings.privacyNotice).toContainText('Microsoft Clarity');
+    await expect(settings.privacyNotice).toContainText('vão para a Microsoft');
+  });
 });

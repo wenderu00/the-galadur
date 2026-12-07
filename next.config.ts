@@ -8,6 +8,7 @@ const nextConfig: NextConfig = {
   basePath,
   trailingSlash: true,
   devIndicators: false,
+  allowedDevOrigins: ['galadur.marciowendell.com.br'],
 };
 
 export default nextConfig;
