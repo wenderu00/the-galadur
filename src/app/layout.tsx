@@ -25,9 +25,22 @@ const ibmPlexMonoPlexMono = IBM_Plex_Mono({
   variable: '--font-plex-mono',
 });
 
+const description =
+  'Jogo incremental de estratégia medieval no navegador: construa, junte recursos, treine um exército e avance de era. Grátis e sem cadastro.';
+
 export const metadata: Metadata = {
-  title: 'Galadur',
-  description: 'Jogo incremental de estratégia medieval no navegador',
+  metadataBase: new URL('https://galadur.marciowendell.com.br'),
+  title: { default: 'Galadur: estratégia medieval no navegador', template: '%s · Galadur' },
+  description,
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    locale: 'pt_BR',
+    siteName: 'Galadur',
+    title: 'Galadur: estratégia medieval no navegador',
+    description,
+  },
+  twitter: { card: 'summary_large_image' },
 };
 
 interface RootLayoutProps {

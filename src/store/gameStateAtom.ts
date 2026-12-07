@@ -1,31 +1,20 @@
 import { atomWithStorage, createJSONStorage } from 'jotai/utils';
-import { createInitialGameState, safeParseGameState } from '@/features/game-engine/engine';
+import { createInitialGameState } from '@/features/game-engine/engine';
 import type { GameState } from '@/features/game-engine/types';
+import { STORAGE_KEY, loadGameState } from './saveStorage';
 
 const safeGameStorage = createJSONStorage<GameState>(() => localStorage, {
   reviver: (_key: string, value: unknown) => value,
 });
-
-const STORAGE_KEY = 'galadur-state';
 
 export const gameStateAtom = atomWithStorage<GameState>(
   STORAGE_KEY,
   createInitialGameState(),
   {
     ...safeGameStorage,
-    getItem: (key, initialValue) => {
+    getItem: (_key, initialValue) => {
       try {
-        const raw = localStorage.getItem(key);
-        if (raw === null) return initialValue;
-
-        const parsed: unknown = JSON.parse(raw);
-        const validated = safeParseGameState(parsed);
-
-        if (validated === null) {
-          return createInitialGameState();
-        }
-
-        return validated;
+        return loadGameState(localStorage) ?? initialValue;
       } catch {
         return initialValue;
       }

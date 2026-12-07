@@ -28,6 +28,6 @@ export function useGameNavigation(): GameNavigationItem[] {
     pageItem('cidade', 'cidade', <Castle aria-hidden="true" />),
     pageItem('exercito', 'exército', <Swords aria-hidden="true" />),
     pageItem('pesquisa', 'pesquisa', <FlaskConical aria-hidden="true" />),
-    { label: 'configurações', icon: <Settings aria-hidden="true" />, active: false, soon: true },
+    pageItem('configuracoes', 'configurações', <Settings aria-hidden="true" />),
   ];
 }

@@ -6,6 +6,7 @@ import {
   AppShellHeader,
   AppShellMain,
   AppShellNav,
+  AppShellNavGroup,
   AppShellNavItem,
   AppShellSidebar,
 } from '@/components/ui/app-shell';
@@ -14,6 +15,8 @@ import { activePageAtom } from '@/store/activePageAtom';
 import { ArmyPage } from '../army/ArmyPage';
 import { BuildingGrid } from '../building/BuildingGrid';
 import { ResearchPage } from '../research/ResearchPage';
+import { SettingsPage } from '../settings/SettingsPage';
+import { useRecoveryNotice } from '../settings/useRecoveryNotice';
 import { GameBrand } from '../navigation/components/GameBrand';
 import { useGameNavigation } from '../navigation/hooks/useGameNavigation';
 import { ResourceHUD } from '../resource/components/ResourceHUD';
@@ -22,23 +25,26 @@ import { GameSummaryPanel } from './GameSummaryPanel';
 export function GameLayout() {
   const activePage = useAtomValue(activePageAtom);
   const navigation = useGameNavigation();
+  useRecoveryNotice();
 
   return (
     <AppShell mobileNav="bottom" sidebarBreakpoint="md">
       <AppShellSidebar data-testid="desktop-sidebar" brand={<GameBrand />}>
         <AppShellNav>
-          {navigation.map((item) => (
-            <AppShellNavItem
-              key={item.label}
-              asChild
-              label={item.label}
-              icon={item.icon}
-              active={item.active}
-              badge={item.soon ? <Badge>em breve</Badge> : undefined}
-            >
-              <button type="button" disabled={item.soon} onClick={item.onSelect} />
-            </AppShellNavItem>
-          ))}
+          <AppShellNavGroup>
+            {navigation.map((item) => (
+              <AppShellNavItem
+                key={item.label}
+                asChild
+                label={item.label}
+                icon={item.icon}
+                active={item.active}
+                badge={item.soon ? <Badge>em breve</Badge> : undefined}
+              >
+                <button type="button" disabled={item.soon} onClick={item.onSelect} />
+              </AppShellNavItem>
+            ))}
+          </AppShellNavGroup>
         </AppShellNav>
       </AppShellSidebar>
       <AppShellBody>
@@ -50,6 +56,8 @@ export function GameLayout() {
             <ArmyPage />
           ) : activePage === 'pesquisa' ? (
             <ResearchPage />
+          ) : activePage === 'configuracoes' ? (
+            <SettingsPage />
           ) : (
             <BuildingGrid />
           )}
